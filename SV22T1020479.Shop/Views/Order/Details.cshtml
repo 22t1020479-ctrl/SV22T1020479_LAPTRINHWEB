@@ -1,0 +1,183 @@
+﻿@model SV22T1020479.Shop.Models.Order
+
+<style>
+    .receipt-wrapper {
+        background-color: #f4f7f6;
+        min-height: 100vh;
+        padding: 30px 15px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .receipt-card {
+        max-width: 480px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 30px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    .status-header {
+        background: linear-gradient(to bottom, #ffffff, #fafafa);
+        padding: 30px 20px;
+    }
+
+    .status-circle {
+        width: 65px;
+        height: 65px;
+        background: #e8f5e9;
+        color: #2e7d32;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px;
+        font-size: 32px;
+        box-shadow: 0 4px 10px rgba(46, 125, 50, 0.1);
+    }
+
+    .info-section {
+        padding: 15px 25px;
+        border-bottom: 1px dashed #eee;
+    }
+
+    .delivery-box {
+        background-color: #fcfcfc;
+        padding: 20px 25px;
+        border-bottom: 1px solid #f1f1f1;
+    }
+
+    .section-title {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #444;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+    }
+
+    .label-text {
+        color: #888;
+        font-size: 0.85rem;
+    }
+
+    .value-text {
+        font-weight: 600;
+        color: #333;
+        font-size: 0.85rem;
+    }
+
+    .product-item {
+        padding: 12px 0;
+    }
+
+    .total-section {
+        background: #fff;
+        padding: 20px 25px;
+    }
+
+    .btn-custom {
+        padding: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        transition: all 0.3s;
+    }
+
+        .btn-custom:hover {
+            transform: translateY(-2px);
+        }
+</style>
+
+<div class="receipt-wrapper">
+    <div class="receipt-card">
+        <div class="status-header text-center">
+            @switch (Model.Status)
+            {
+                case 1:
+                    <div class="status-circle" style="background: #fff3cd; color: #856404;"><i class="bi bi-clock-history"></i></div>
+                    <h5 class="fw-bold text-warning mb-1">Chờ xác nhận</h5>
+                    break;
+                case 3:
+                    <div class="status-circle" style="background: #e8f5e9; color: #2e7d32;"><i class="bi bi-check-all"></i></div>
+                    <h5 class="fw-bold text-success mb-1">Đã hoàn tất</h5>
+                    break;
+                default:
+                    <h5 class="fw-bold text-secondary">Trạng thái khác</h5>
+                    break;
+            }
+        </div>
+
+        <div class="info-section">
+            <div class="d-flex justify-content-between mb-2">
+                <span class="label-text">Mã đơn hàng:</span>
+                <span class="value-text text-primary">#APP-HANNEY-@Model.OrderID</span>
+            </div>
+            <div class="d-flex justify-content-between">
+                <span class="label-text">Thời gian đặt:</span>
+                <span class="value-text">@Model.OrderTime?.ToString("dd/MM/yyyy HH:mm")</span>
+            </div>
+        </div>
+
+        <div class="delivery-box">
+            <div class="section-title">
+                <i class="bi bi-geo-alt-fill me-2 text-danger"></i>THÔNG TIN NHẬN HÀNG
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+                <span class="label-text">Người nhận:</span>
+                <span class="value-text">@Model.DeliveryName</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+                <span class="label-text">Số điện thoại:</span>
+                <span class="value-text">@Model.DeliveryPhone</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+                <span class="label-text">Địa chỉ:</span>
+                <span class="value-text text-end" style="max-width: 65%;">@Model.DeliveryAddress</span>
+            </div>
+            @if (!string.IsNullOrEmpty(Model.Note))
+            {
+                <div class="d-flex justify-content-between mt-2">
+                    <span class="label-text">Ghi chú:</span>
+                    <span class="value-text text-warning italic">"@Model.Note"</span>
+                </div>
+            }
+        </div>
+
+        <div class="product-list p-4">
+            <div class="section-title mb-3">
+                <i class="bi bi-cup-hot-fill me-2 text-warning"></i>TÓM TẮT ĐƠN HÀNG
+            </div>
+
+            @foreach (var item in Model.OrderDetails)
+            {
+                <div class="product-item d-flex justify-content-between align-items-start border-bottom border-light">
+                    <div style="max-width: 75%;">
+                        <div class="value-text">@item.Quantity x @(item.Product?.ProductName ?? "Sản phẩm #" + item.ProductID)</div>
+                        <div class="small text-muted mt-1" style="font-size: 0.75rem; line-height: 1.4;">
+                            <i class="bi bi-info-circle me-1"></i>@item.Attributes
+                        </div>
+                    </div>
+                    <span class="value-text">@((item.SalePrice * item.Quantity).ToString("N0"))đ</span>
+                </div>
+            }
+
+            <div class="d-flex justify-content-between align-items-center mt-4">
+                <span class="fw-bold" style="color: #444;">Tổng thanh toán</span>
+                <span class="h4 fw-bold text-danger mb-0">
+                    @((Model.OrderDetails?.Sum(x => x.Quantity * x.SalePrice) ?? 0).ToString("N0"))đ
+                </span>
+            </div>
+        </div>
+
+        <div class="p-4 pt-0 d-flex gap-3">
+            <button class="btn btn-outline-secondary flex-grow-1 rounded-pill btn-custom">ĐÁNH GIÁ</button>
+            <button class="btn btn-dark flex-grow-1 rounded-pill btn-custom shadow-sm">ĐẶT LẠI MÓN</button>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="@Url.Action("History", "Order")" class="text-muted text-decoration-none small">
+            <i class="bi bi-arrow-left me-1"></i> Quay lại lịch sử đơn hàng
+        </a>
+    </div>
+</div>

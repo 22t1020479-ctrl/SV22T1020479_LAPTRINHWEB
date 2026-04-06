@@ -1,0 +1,78 @@
+﻿@model List<SV22T1020479.Shop.Models.Order>
+
+<div class="container py-4">
+    <h4 class="fw-bold mb-4"><i class="bi bi-bag-check me-2"></i>LỊCH SỬ ĐƠN HÀNG</h4>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="card shadow-sm border-0 p-5 text-center">
+            <img src="https://cdn-icons-png.flaticon.com/512/2038/2038854.png" width="100" class="mx-auto mb-3" style="opacity: 0.5">
+            <p class="text-muted">Bạn chưa có đơn hàng nào.</p>
+            <a href="/" class="btn btn-primary w-25 mx-auto">Mua sắm ngay</a>
+        </div>
+    }
+    else
+    {
+        @foreach (var order in Model)
+        {
+            <div class="card mb-4 shadow-sm border-0 rounded-3">
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <a href="/Order/Details/@order.OrderID" class="text-decoration-none">
+                            <span class="fw-bold text-primary">#ĐƠN HÀNG: @order.OrderID</span>
+                        </a>                        <span class="ms-3 text-muted small">| @order.OrderTime?.ToString("dd/MM/yyyy HH:mm")</span>
+                    </div>
+
+                    @* TRẠNG THÁI ĐƠN HÀNG *@
+                    <div>
+                        @switch (order.Status)
+                        {
+                            case 1:
+                                <span class="badge bg-warning text-dark"><i class="bi bi-clock"></i> Chờ xác nhận</span>
+                                break;
+                            case 2:
+                                <span class="badge bg-info"><i class="bi bi-cup-hot"></i> Đang pha chế</span>
+                                break;
+                            case 3:
+                                <span class="badge bg-primary"><i class="bi bi-truck"></i> Đang giao hàng</span>
+                                break;
+                            case 4:
+                                <span class="badge bg-success"><i class="bi bi-check-circle"></i> Đã hoàn thành</span>
+                                break;
+                            default:
+                                <span class="badge bg-danger">Đã hủy</span>
+                                break;
+                        }
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    @if (order.OrderDetails != null)
+                    {
+                        foreach (var detail in order.OrderDetails)
+                        {
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div>
+                                    <span class="fw-bold">Sản phẩm #@detail.ProductID</span>
+                                    @* Attributes hiển thị Đường, Đá và Topping đã lưu *@
+                                    <div class="small text-muted">@detail.Attributes</div>
+                                    @* Đã sửa lỗi hiển thị text thô bằng cách dùng ngoặc đơn cho biến C# *@
+                                    <div class="small">Số lượng: <strong>x@(detail.Quantity)</strong></div>
+                                </div>
+                                <div class="text-end fw-bold text-danger">
+                                    @((detail.SalePrice * detail.Quantity).ToString("N0")) đ
+                                </div>
+                            </div>
+                            <hr class="my-2" style="border-style: dashed; opacity: 0.3">
+                        }
+                    }
+                </div>
+
+                <div class="card-footer bg-white border-top-0 pt-0 pb-3 text-end">
+                    <span class="text-muted">Tổng cộng: </span>
+                    <span class="h5 fw-bold text-danger">@((order.OrderDetails?.Sum(d => d.Quantity * d.SalePrice) ?? 0).ToString("N0")) đ</span>
+                </div>
+            </div>
+        }
+    }
+</div>

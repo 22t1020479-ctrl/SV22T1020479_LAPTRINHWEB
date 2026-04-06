@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Hanney Milktea</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bb-bg-main: #E3F2FD;
+            --bb-bg-sidebar: #D1E9F6;
+            --bb-text-primary: #37474F;
+            --bb-text-header: #263238;
+            --bb-active-bg: #F0F8FF;
+            --bb-border: #CFD8DC;
+            --sidebar-width: 260px;
+        }
+
+        body {
+            background-color: var(--bb-bg-main);
+            font-family: 'Poppins', sans-serif;
+            color: var(--bb-text-primary);
+            margin: 0;
+        }
+
+        #sidebar-wrapper {
+            min-height: 100vh;
+            width: var(--sidebar-width);
+            background: var(--bb-bg-sidebar);
+            position: fixed;
+            transition: all 0.3s;
+            border-right: 1px solid rgba(207, 216, 220, 0.5);
+            z-index: 1000;
+        }
+
+        .sidebar-heading {
+            padding: 1.5rem 1rem;
+            color: var(--bb-text-header);
+            font-size: 1.4rem;
+            font-weight: 600;
+            text-align: center;
+            border-bottom: 1px solid rgba(207, 216, 220, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .nav-header {
+            color: var(--bb-text-primary);
+            opacity: 0.8;
+            font-size: 0.75rem;
+            padding: 20px 25px 8px;
+            text-transform: uppercase;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+        }
+
+        .list-group-item {
+            background: transparent;
+            color: var(--bb-text-primary);
+            border: none;
+            padding: 12px 25px;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            border-left: 3px solid transparent;
+        }
+
+            .list-group-item:hover, .list-group-item.active {
+                background: var(--bb-active-bg);
+                color: var(--bb-text-header);
+                font-weight: 500;
+                border-left: 3px solid var(--bb-border);
+            }
+
+            .list-group-item i {
+                margin-right: 12px;
+                font-size: 1.1rem;
+                color: var(--bb-text-primary);
+                opacity: 0.7;
+            }
+
+        #page-content-wrapper {
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bb-bg-main);
+        }
+
+        .top-navbar {
+            background: var(--bb-bg-main);
+            border-bottom: 1px solid var(--bb-border);
+            padding: 12px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="d-flex" id="wrapper">
+        <div id="sidebar-wrapper">
+            <div class="sidebar-heading">
+                <a href="/" class="text-decoration-none" style="color: inherit;">
+                    <i class="bi bi-house-heart-fill me-2"></i>HANNEY MILKTEA
+                </a>
+            </div>
+            <div class="list-group list-group-flush">
+                <div class="nav-header">Mua sắm</div>
+                <a href="/" class="list-group-item">
+                    <i class="bi bi-house-door"></i> <span>Trang chủ</span>
+                </a>
+                <a href="/Product" class="list-group-item"><i class="bi bi-grid"></i> Danh mục sản phẩm</a>
+                
+
+                <div class="nav-header">Đơn hàng</div>
+
+                @* Chức năng 7 & 8: Quản lý giỏ hàng & Đặt hàng *@
+                <a href="/Cart/Index" class="list-group-item">
+                    <i class="bi bi-cart3"></i> Giỏ hàng & Đặt mua
+                </a>
+
+                @* Chức năng 9 & 10: Theo dõi trạng thái & Lịch sử *@
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <a href="/Order/History" class="list-group-item">
+                        <i class="bi bi-clock-history"></i> Lịch sử & Trạng thái
+                    </a>
+                }
+
+                <div class="nav-header">TÀI KHOẢN</div>
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <a href="/Account/Profile" class="list-group-item">
+                        <i class="bi bi-person-badge"></i> Hồ sơ của tôi
+                    </a>
+                    <a href="/Account/Logout" class="list-group-item text-danger fw-bold">
+                        <i class="bi bi-box-arrow-right"></i> Đăng xuất
+                    </a>
+                }
+                else
+                {
+                    <a href="/Account/Login" class="list-group-item">
+                        <i class="bi bi-door-open"></i> Đăng nhập
+                    </a>
+                    <a href="/Account/Register" class="list-group-item">
+                        <i class="bi bi-pencil-square"></i> Đăng ký
+                    </a>
+                }
+            </div>
+        </div>
+
+        <div id="page-content-wrapper">
+            <nav class="navbar top-navbar">
+                <span class="text-muted small">Chào mừng bạn đến với Hanney</span>
+                <div class="user-info d-flex align-items-center">
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <span class="me-2 fw-bold">@User.Identity.Name</span>
+                    }
+                    <i class="bi bi-person-circle fs-4"></i>
+                </div>
+            </nav>
+
+            <div class="container-fluid p-4">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

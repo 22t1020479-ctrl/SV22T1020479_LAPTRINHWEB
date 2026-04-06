@@ -1,0 +1,213 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<style>
+    /* Tổng thể Hero Section */
+    .hero-container {
+        background-color: #ffffff;
+        border-radius: 40px;
+        margin-bottom: 50px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    }
+
+    /* Chữ Hanney mờ - Đẩy xuống lớp dưới cùng */
+    .bg-text-watermark {
+        position: absolute;
+        top: -10%;
+        left: 5%;
+        font-size: 15rem;
+        font-weight: 800;
+        color: #f8f9fa; /* Màu siêu nhạt */
+        z-index: 1; /* Lớp thấp nhất */
+        user-select: none;
+        letter-spacing: -10px;
+        white-space: nowrap;
+        opacity: 0.6;
+    }
+
+    /* Nội dung chính và Ảnh - Đẩy lên lớp trên */
+    .hero-body, .floating-img-container {
+        position: relative;
+        z-index: 2; /* Lớp cao hơn watermark để không bị đè */
+    }
+
+        .hero-body h2 {
+            font-size: 2.8rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-body h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+    .hero-text {
+        font-size: 1.15rem;
+        line-height: 1.8;
+        color: #6c757d;
+        text-align: justify;
+        margin-bottom: 2.5rem;
+    }
+
+    /* Nút bấm */
+    .btn-bb-main {
+        display: inline-block;
+        padding: 14px 45px;
+        border: 2px solid #333;
+        border-radius: 50px;
+        color: #333;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+    }
+
+        .btn-bb-main:hover {
+            background: #333;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+    /* Hiệu ứng ảnh bay nhẹ nhàng */
+    .floating-img {
+        animation: float 6s ease-in-out infinite;
+        max-width: 100%;
+        filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1));
+    }
+
+    @@keyframes float {
+        0% {
+            transform: translateY(0px);
+        }
+
+        50% {
+            transform: translateY(-20px);
+        }
+
+        100% {
+            transform: translateY(0px);
+        }
+    }
+
+    /* Category Section */
+    .section-title {
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 30px;
+        padding-left: 10px;
+    }
+
+    .cat-item {
+        background: #fff;
+        border-radius: 25px;
+        text-align: center;
+        transition: 0.3s;
+        border: 1px solid #eee;
+        text-decoration: none;
+        display: block;
+        overflow: hidden;
+    }
+
+        .cat-item:hover {
+            border-color: #4FC3F7;
+            box-shadow: 0 15px 30px rgba(79, 195, 247, 0.1);
+            transform: translateY(-8px);
+        }
+
+    .cat-img-wrapper {
+        height: 160px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: #fcfcfc;
+    }
+
+        .cat-img-wrapper img {
+            max-height: 100%;
+            transition: transform 0.4s ease;
+        }
+
+    .cat-item:hover .cat-img-wrapper img {
+        transform: scale(1.1);
+    }
+
+    .cat-name {
+        font-weight: 600;
+        color: #444;
+        padding-bottom: 15px;
+        margin-bottom: 0;
+    }
+</style>
+
+<div class="container-fluid">
+    @* Hero Section *@
+    <div class="hero-container p-5">
+        @* Watermark nằm dưới cùng *@
+        <div class="bg-text-watermark">Hanney</div>
+
+        <div class="row align-items-center">
+            @* Bên trái: Nội dung *@
+            <div class="col-lg-7">
+                <div class="hero-body">
+                    <h2 class="fw-bold">Chào mừng đến với</h2>
+                    <h1 class="fw-extrabold text-info">Hanney Milktea</h1>
+                    <p class="hero-text">
+                        Chúng tôi sáng tạo nên một câu chuyện mới mẻ về sự mê hoặc của từng lớp hương hoa.
+                        Nơi mỗi ly trà sữa là một tác phẩm nghệ thuật được thêu dệt tinh tế từ những hương vị quyến rũ và giá trị thẩm mỹ hiện đại.
+                    </p>
+                    <a href="/Product" class="btn-bb-main">Khám phá Menu</a>
+                </div>
+            </div>
+
+            @* Bên phải: Ảnh sản phẩm *@
+            <div class="col-lg-5 d-none d-lg-block">
+                <div class="floating-img-container text-center">
+                    <img src="/images/categories/hero-drink.png" class="img-fluid floating-img" alt="Hanney Drink">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Category List *@
+    <h3 class="section-title">Bạn đang thèm gì hôm nay?</h3>
+    <div class="row g-4">
+        <div class="col-md-3 col-6">
+            <a href="/Product" class="cat-item">
+                <div class="cat-img-wrapper">
+                    <img src="/images/categories/milktea.png" class="img-fluid" alt="Trà sữa">
+                </div>
+                <p class="cat-name">Trà Sữa</p>
+            </a>
+        </div>
+        <div class="col-md-3 col-6">
+            <a href="/Product" class="cat-item">
+                <div class="cat-img-wrapper">
+                    <img src="/images/categories/fruittea.png" class="img-fluid" alt="Trà trái cây">
+                </div>
+                <p class="cat-name">Trà Trái Cây</p>
+            </a>
+        </div>
+        <div class="col-md-3 col-6">
+            <a href="/Product" class="cat-item">
+                <div class="cat-img-wrapper">
+                    <img src="/images/categories/iceblend.png" class="img-fluid" alt="Đá tuyết">
+                </div>
+                <p class="cat-name">Đá Tuyết</p>
+            </a>
+        </div>
+        <div class="col-md-3 col-6">
+            <a href="/Product" class="cat-item">
+                <div class="cat-img-wrapper">
+                    <img src="/images/categories/topping.png" class="img-fluid" alt="Topping">
+                </div>
+                <p class="cat-name">Topping</p>
+            </a>
+        </div>
+    </div>
+</div>

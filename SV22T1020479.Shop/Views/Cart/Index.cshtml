@@ -1,0 +1,250 @@
+﻿@model List<SV22T1020479.Shop.Models.CartItem>
+@{
+    ViewData["Title"] = "Giỏ hàng của bạn";
+}
+
+<style>
+    body {
+        background-color: #f4f7f9;
+    }
+
+    /* Card sản phẩm tinh tế */
+    .cart-item-card {
+        background: white;
+        border-radius: 24px;
+        transition: transform 0.2s;
+        border: 1px solid rgba(0,0,0,0.03) !important;
+    }
+
+        .cart-item-card:hover {
+            transform: translateY(-3px);
+        }
+
+    /* Ảnh sản phẩm tròn/bo góc */
+    .product-img-container {
+        background-color: #f8f9fa;
+        border-radius: 18px;
+        width: 100px;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    /* Bộ tăng giảm số lượng kiểu viên thuốc (Pill shape) */
+    .qty-control {
+        background: #f1f3f5;
+        border-radius: 50px;
+        padding: 4px;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .btn-qty {
+        width: 32px;
+        height: 32px;
+        border-radius: 50% !important;
+        background: white;
+        border: none;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+    }
+
+        .btn-qty:hover {
+            background: #343a40;
+            color: white;
+        }
+
+    /* Card thanh toán bên phải */
+    .summary-card {
+        border-radius: 24px;
+        border: none;
+        background: white;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    }
+
+    .btn-checkout {
+        background: #007bff;
+        border: none;
+        border-radius: 15px;
+        padding: 16px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        transition: all 0.3s;
+    }
+
+        .btn-checkout:hover {
+            background: #0056b3;
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px rgba(0,123,255,0.3);
+        }
+
+    /* Tag thuộc tính (Đường, Đá) */
+    .attr-badge {
+        background: #fff9db;
+        color: #f08c00;
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-size: 0.75rem;
+        display: inline-block;
+    }
+</style>
+
+<div class="container py-5" id="cart-container">
+    <div class="d-flex align-items-center mb-5">
+        <div class="bg-primary text-white rounded-3 p-2 me-3">
+            <i class="bi bi-cart3 fs-4"></i>
+        </div>
+        <h2 class="fw-bold mb-0">Giỏ hàng của bạn</h2>
+    </div>
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="row g-4">
+            @* DANH SÁCH MÓN ĂN *@
+            <div class="col-lg-8">
+                @foreach (var item in Model)
+                {
+                    var safeId = "item-" + item.ProductID + "-" + Guid.NewGuid().ToString().Substring(0, 5);
+
+                    <div class="card cart-item-card shadow-sm mb-3 p-3 border-0 cart-item" id="@safeId">
+                        <div class="row align-items-center">
+                            @* Ảnh *@
+                            <div class="col-auto">
+                                <div class="product-img-container">
+                                    <img src="~/images/products/@(item.Photo ?? "no-image.png")"
+                                         onerror="this.src='/images/products/no-image.png'"
+                                         class="img-fluid" style="object-fit: contain; max-height: 80%;">
+                                </div>
+                            </div>
+
+                            @* Thông tin *@
+                            <div class="col">
+                                <h5 class="fw-bold mb-1 text-dark">@item.ProductName</h5>
+                                <div class="mb-2">
+                                    <span class="attr-badge">
+                                        <i class="bi bi-stars me-1"></i> @item.Attributes
+                                    </span>
+                                </div>
+                                <div class="fw-bold text-muted small">
+                                    Đơn giá: <span class="text-dark">@item.Price.ToString("N0") đ</span>
+                                </div>
+                            </div>
+
+                            @* Bộ tăng giảm số lượng *@
+                            <div class="col-auto text-center px-4">
+                                <div class="qty-control">
+                                    <button class="btn-qty" onclick="changeQty('@safeId', @item.ProductID, '@item.Attributes', -1)">
+                                        <i class="bi bi-dash"></i>
+                                    </button>
+                                    <span class="mx-3 fw-bold fs-5 item-qty" style="min-width: 20px;">@item.Quantity</span>
+                                    <button class="btn-qty" onclick="changeQty('@safeId', @item.ProductID, '@item.Attributes', 1)">
+                                        <i class="bi bi-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            @* Thành tiền & Thao tác *@
+                            <div class="col-auto text-end" style="min-width: 140px;">
+                                <div class="fw-bold text-danger fs-5 mb-2 item-total-price">@item.TotalPrice.ToString("N0") đ</div>
+                                <div class="d-flex justify-content-end gap-2">
+                                    <a href="/Cart/Edit?id=@item.ProductID&attributes=@Uri.EscapeDataString(item.Attributes)"
+                                       class="btn btn-light btn-sm rounded-pill px-3 fw-bold text-warning">
+                                        <i class="bi bi-pencil-square"></i> Sửa
+                                    </a>
+                                    <a href="/Cart/Remove?id=@item.ProductID&attributes=@Uri.EscapeDataString(item.Attributes)"
+                                       class="btn btn-light btn-sm rounded-pill px-3 fw-bold text-danger"
+                                       onclick="return confirm('Xóa món này khỏi giỏ hàng?')">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            @* TÓM TẮT THANH TOÁN *@
+            <div class="col-lg-4">
+                <div class="card summary-card p-4 sticky-top" style="top: 100px;">
+                    <h5 class="fw-bold mb-4">Chi tiết thanh toán</h5>
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">Tạm tính (@Model.Count món):</span>
+                        <span class="fw-bold" id="cart-subtotal">@Model.Sum(x => x.TotalPrice).ToString("N0") đ</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="text-muted">Phí vận chuyển:</span>
+                        <span class="text-success fw-bold">Miễn phí</span>
+                    </div>
+
+                    <div style="border-top: 2px dashed #eee;" class="my-4"></div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <span class="h5 fw-bold mb-0">Tổng cộng:</span>
+                        <span class="h3 fw-bold text-danger mb-0" id="cart-total">@Model.Sum(x => x.TotalPrice).ToString("N0") đ</span>
+                    </div>
+
+                    <a href="/Order" class="btn btn-primary">TIẾN HÀNH ĐẶT MUA</a>
+
+                    <a href="/Product" class="btn btn-outline-secondary w-100 rounded-pill border-0 py-2">
+                        <i class="bi bi-plus-lg me-1"></i> Chọn thêm món nữa
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <div class="bg-white d-inline-block p-5 rounded-circle shadow-sm mb-4">
+                <i class="bi bi-cart-x text-light-emphasis" style="font-size: 5rem;"></i>
+            </div>
+            <h3 class="fw-bold">Giỏ hàng trống trơn!</h3>
+            <p class="text-muted mb-4">Có vẻ bạn chưa thêm món quà ngọt ngào nào vào giỏ.</p>
+            <a href="/Product" class="btn btn-dark btn-lg rounded-pill px-5 shadow-sm">
+                ĐI ĐẾN THỰC ĐƠN
+            </a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function changeQty(safeId, id, attrs, change) {
+            // Hiệu ứng loading nhẹ
+            const qtyLabel = $('#' + safeId + ' .item-qty');
+            qtyLabel.css('opacity', '0.5');
+
+            $.post('/Cart/UpdateQuantity', { id: id, attributes: attrs, change: change }, function (res) {
+                qtyLabel.css('opacity', '1');
+                if (res.success) {
+                    if (res.isEmpty) {
+                        location.reload();
+                        return;
+                    }
+
+                    const itemRow = $('#' + safeId);
+
+                    if (res.itemQuantity <= 0) {
+                        itemRow.addClass('animate__animated animate__fadeOutRight');
+                        itemRow.on('animationend', function() { $(this).remove(); });
+                    } else {
+                        qtyLabel.text(res.itemQuantity);
+                        itemRow.find('.item-total-price').text(res.itemTotal.toLocaleString('vi-VN') + ' đ');
+                    }
+
+                    $('#cart-subtotal').text(res.cartTotal.toLocaleString('vi-VN') + ' đ');
+                    $('#cart-total').text(res.cartTotal.toLocaleString('vi-VN') + ' đ');
+                } else {
+                    alert(res.msg || "Lỗi cập nhật số lượng");
+                }
+            });
+        }
+    </script>
+}

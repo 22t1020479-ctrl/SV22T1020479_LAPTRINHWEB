@@ -1,0 +1,56 @@
+﻿@model SV22T1020479.Shop.Models.Customer
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+            <div class="card border-0 shadow-sm" style="border-radius: 25px; background: white; overflow: hidden;">
+                <div class="p-4 text-center" style="background-color: #D1E9F6;">
+                    <div class="mb-3">
+                        <i class="bi bi-person-circle" style="font-size: 4rem; color: #37474F;"></i>
+                    </div>
+                    <h3 style="color: #37474F; font-weight: 500;">@Model.CustomerName</h3>
+                    <span class="badge rounded-pill @(Model.IsLocked ? "bg-danger" : "bg-success")">
+                        @(Model.IsLocked ? "Tài khoản bị khóa" : "Đang hoạt động")
+                    </span>
+                </div>
+
+                <div class="card-body p-5">
+                    <div class="row">
+                        <div class="col-sm-6 mb-4">
+                            <label class="text-muted small fw-bold d-block mb-1">MÃ KHÁCH HÀNG</label>
+                            <p class="border-bottom pb-2">#@Model.CustomerID</p>
+                        </div>
+                        <div class="col-sm-6 mb-4">
+                            <label class="text-muted small fw-bold d-block mb-1">TÊN GIAO DỊCH</label>
+                            <p class="border-bottom pb-2">@Model.ContactName</p>
+                        </div>
+                        <div class="col-sm-6 mb-4">
+                            <label class="text-muted small fw-bold d-block mb-1">EMAIL</label>
+                            <p class="border-bottom pb-2">@Model.Email</p>
+                        </div>
+                        <div class="col-sm-6 mb-4">
+                            <label class="text-muted small fw-bold d-block mb-1">SỐ ĐIỆN THOẠI</label>
+                            <p class="border-bottom pb-2">@Model.Phone</p>
+                        </div>
+                        <div class="col-sm-6 mb-4">
+                            <label class="text-muted small fw-bold d-block mb-1">TỈNH THÀNH</label>
+                            <p class="border-bottom pb-2">@Model.Province</p>
+                        </div>
+                        <div class="col-sm-6 mb-4">
+                            <label class="text-muted small fw-bold d-block mb-1">ĐỊA CHỈ</label>
+                            <p class="border-bottom pb-2">@Model.Address</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-2 justify-content-center">
+                        <a href="/Account/ChangePassword" class="btn btn-outline-secondary rounded-pill px-4">Đổi mật khẩu</a>
+                        <a href="/Account/EditProfile" class="btn text-white rounded-pill px-4 shadow-sm" style="background: #8EACCD; border: none;">Chỉnh sửa thông tin</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,64 @@
+﻿@model SV22T1020479.Shop.Models.Customer
+@{
+    ViewData["Title"] = "Đăng ký thành viên";
+}
+
+<div class="row justify-content-center" style="margin-top: 30px; margin-bottom: 50px;">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm" style="background-color: #D1E9F6; border-radius: 30px;">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <h2 style="color: #37474F; font-weight: 300; letter-spacing: 2px;">ĐĂNG KÝ THÀNH VIÊN</h2>
+                </div>
+
+                <form asp-action="Register" method="post">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small fw-bold text-secondary">TÊN KHÁCH HÀNG</label>
+                            <input asp-for="CustomerName" class="form-control border-0 px-3 py-2" style="background: #F0F8FF; border-radius: 12px;" placeholder="Tên hiển thị..." required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small fw-bold text-secondary">TÊN GIAO DỊCH</label>
+                            <input asp-for="ContactName" class="form-control border-0 px-3 py-2" style="background: #F0F8FF; border-radius: 12px;" placeholder="Người liên hệ..." required />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-secondary">EMAIL</label>
+                        <input asp-for="Email" type="email" class="form-control border-0 px-3 py-2" style="background: #F0F8FF; border-radius: 12px;" placeholder="example@mail.com" required />
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small fw-bold text-secondary">SỐ ĐIỆN THOẠI</label>
+                            <input asp-for="Phone" class="form-control border-0 px-3 py-2" style="background: #F0F8FF; border-radius: 12px;" placeholder="090..." />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small fw-bold text-secondary">TỈNH THÀNH</label>
+                            <input asp-for="Province" class="form-control border-0 px-3 py-2" style="background: #F0F8FF; border-radius: 12px;" placeholder="Ví dụ: Thừa Thiên Huế" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-secondary">ĐỊA CHỈ CHI TIẾT</label>
+                        <input asp-for="Address" class="form-control border-0 px-3 py-2" style="background: #F0F8FF; border-radius: 12px;" placeholder="Số nhà, tên đường..." />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-secondary">MẬT KHẨU</label>
+                        <input asp-for="Password" type="password" class="form-control border-0 px-3 py-2" style="background: #F0F8FF; border-radius: 12px;" required />
+                    </div>
+
+                    <button type="submit" class="btn w-100 py-3 text-white shadow-sm" style="background: #8EACCD; border-radius: 15px; font-weight: 500; transition: 0.3s;">
+                        HOÀN TẤT ĐĂNG KÝ
+                    </button>
+
+                    <div class="text-center mt-3">
+                        <span class="small text-secondary">Đã có tài khoản?</span>
+                        <a href="@Url.Action("Login", "Account")" class="small fw-bold text-decoration-none" style="color: #37474F;">Đăng nhập ngay</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
